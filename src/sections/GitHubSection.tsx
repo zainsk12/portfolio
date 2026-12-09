@@ -1,27 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useEffect } from "react";
+import { useFeed } from "@/components/useFeed";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal, StaggerReveal, revealItem } from "@/components/animations/Reveal";
-import { getGitHubRepos, getGitHubStats } from "@/services/github/github";
 import { GITHUB_USERNAME } from "@/data/portfolio";
-import type { GitHubRepo, GitHubStats } from "@/types";
+import type { GitHubFeed } from "@/types";
 
 export default function GitHubSection() {
-  const [repos, setRepos] = useState<GitHubRepo[]>([]);
-  const [stats, setStats] = useState<GitHubStats | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    Promise.all([getGitHubRepos(), getGitHubStats()])
-      .then(([r, s]) => {
-        setRepos(r);
-        setStats(s);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+  const { data, failed } = useFeed<GitHubFeed>("/api/github");
+  const stats = data?.stats;
+  const repos = data?.repos ?? [];
+  const loading = !data && !failed;
 
   const STAT_CARDS = stats
     ? [
@@ -46,6 +37,7 @@ export default function GitHubSection() {
           </h2>
         </Reveal>
 
+        {failed && <p role="status" className="mb-6 text-white">GitHub updates are temporarily unavailable.{data && " Showing the last successful update."}</p>}
         {/* GitHub Stats */}
         {stats && (
           <Reveal className="mb-12">
@@ -149,7 +141,7 @@ export default function GitHubSection() {
         ) : (
           <div className="text-center py-16 border-[2.5px] border-dashed border-[var(--muted)]">
             <p className="font-mono text-sm text-[var(--muted)] uppercase tracking-widest">
-              No repositories found.
+              {failed ? "Visit GitHub for the current repository list." : "No public repositories yet."}
             </p>
           </div>
         )}
@@ -163,7 +155,7 @@ export default function GitHubSection() {
             className="block border-[2.5px] border-[var(--bg)] p-4 bg-[var(--bg)] group brutal-shadow transition-all duration-300 relative overflow-hidden"
           >
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink)] mb-4">
-              Commit History ↗
+              View GitHub profile ↗
             </p>
             <div className="transition-transform duration-300 group-hover:scale-[1.02]">
               <img

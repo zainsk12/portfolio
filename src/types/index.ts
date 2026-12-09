@@ -9,7 +9,8 @@ export interface Project {
   techStack: string[];
   featured: boolean;
   order: number;
-  category: "fullstack" | "frontend" | "backend" | "cloud" | "other";
+  category: "FullStack" | "Frontend" | "Other";
+  clientWork?: boolean;
 }
 
 export interface GitHubRepo {
@@ -39,3 +40,14 @@ export interface GitHubStats {
   profileUrl: string;
 }
 
+
+export interface GitHubFeed {
+  repos: GitHubRepo[];
+  stats: GitHubStats;
+}
+
+export interface LinkedInPost {
+  url: string;
+  text: string;
+  publishedAt: number;
+}

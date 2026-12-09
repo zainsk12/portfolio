@@ -7,13 +7,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "@/components/animations/Reveal";
 import { STATIC_PROJECTS } from "@/data/portfolio";
 
-const CATEGORIES = ["All", "fullstack", "frontend", "other"] as const;
+const CATEGORIES = ["All", "FullStack", "Frontend", "Other", "Client Work"] as const;
 
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const filtered = activeCategory === "All"
     ? STATIC_PROJECTS
-    : STATIC_PROJECTS.filter((project) => project.category === activeCategory);
+    : STATIC_PROJECTS.filter((project) =>
+        activeCategory === "Client Work" ? project.clientWork : project.category === activeCategory
+      );
 
   return (
     <section id="projects" className="py-24 md:py-32 relative border-b-[2.5px] border-[var(--border-color)]">

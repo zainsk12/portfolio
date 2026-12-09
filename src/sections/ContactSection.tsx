@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "@/components/animations/Reveal";
-import { SOCIAL_LINKS } from "@/data/portfolio";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/data/portfolio";
 
 
 export default function ContactSection() {
@@ -64,17 +64,17 @@ From ${form.name.trim()} (${form.email.trim()})`;
 
                 <div className="space-y-3">
                   {[
-                    { label: "EMAIL", href: SOCIAL_LINKS.email },
+                    { label: CONTACT_EMAIL, href: SOCIAL_LINKS.email },
                     { label: "LINKEDIN", href: SOCIAL_LINKS.linkedin, external: true },
                     { label: "GITHUB", href: SOCIAL_LINKS.github, external: true },
                   ].map((link) => (
                     <Link
-                      key={link.label}
+                      key={link.href}
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       className="group flex items-center justify-between w-full font-mono text-xs uppercase tracking-widest px-4 py-3 border-[2.5px] border-[var(--border-color)] bg-white text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white transition-colors cursor-none"
                     >
-                      {link.label}
+                      <span className={link.href === SOCIAL_LINKS.email ? "normal-case break-all" : undefined}>{link.label}</span>
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
                     </Link>
                   ))}

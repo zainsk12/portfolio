@@ -17,14 +17,10 @@ Project details and social links live in `src/data/portfolio.ts`. The contact fo
 
 The supplied résumé is served from `public/resume.pdf` and includes the phone number on the original PDF. Set `NEXT_PUBLIC_SITE_URL` to the deployed URL if you publish the site and want a sitemap.
 
-## Live feeds
+## Featured LinkedIn posts
 
-The portfolio checks GitHub and LinkedIn when opened and every five minutes while visible. GitHub uses public account data and totals stars and forks across all pages of public repositories.
+Edit the four URLs in `src/data/linkedin.ts` in newest-first order. Paste a LinkedIn post URL, an embed URL, or a `https://lnkd.in/p/...` share link. LinkedIn supplies the content for each embeddable public post. Every card also links directly to the post. Redeploy after updating the list on a hosted site.
 
-To connect a personal LinkedIn feed, set these server-side variables in `.env.local` or your hosting environment and restart the server:
+## GitHub activity
 
-- `LINKEDIN_ACCESS_TOKEN` — a member OAuth token with approved `r_member_social` access. Renew the token when it expires.
-- `LINKEDIN_PERSON_URN` — the authenticated member's person URN, in the form `urn:li:person:<id>`.
-- `LINKEDIN_API_VERSION` — a supported LinkedIn API version in YYYYMM format.
-
-The feed selects the four newest public posts by creation date. Without a connected account, visitors can open the LinkedIn activity page. See [LinkedIn Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api).
+GitHub data refreshes when the portfolio opens and every five minutes while visible. Stars and forks are totaled across all pages of public repositories.

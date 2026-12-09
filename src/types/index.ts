@@ -45,9 +45,3 @@ export interface GitHubFeed {
   repos: GitHubRepo[];
   stats: GitHubStats;
 }
-
-export interface LinkedInPost {
-  url: string;
-  text: string;
-  publishedAt: number;
-}

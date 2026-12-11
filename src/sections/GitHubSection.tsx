@@ -118,7 +118,7 @@ export default function GitHubSection() {
                 </div>
 
                 <p className="font-mono text-sm text-[var(--muted)] group-hover:text-[var(--bg)] mb-6 flex-1">
-                  {repo.description || "No description provided."}
+                  {repo.description?.trim() || repo.readmeExcerpt || (repo.name.toLowerCase() === GITHUB_USERNAME.toLowerCase() ? stats?.bio : null)}
                 </p>
 
                 <div className="flex items-center gap-4 border-t-[1.5px] border-dashed border-[var(--muted)] group-hover:border-[var(--border-color)] pt-4 mt-auto">

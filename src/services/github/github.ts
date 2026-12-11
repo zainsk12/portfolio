@@ -1,4 +1,5 @@
 import { GITHUB_USERNAME } from "@/data/portfolio";
+import { withReadmeExcerpt } from "./readme";
 import type { GitHubFeed, GitHubRepo } from "@/types";
 
 async function githubFetch<T>(path: string): Promise<T> {
@@ -32,6 +33,7 @@ export async function getGitHubFeed(): Promise<GitHubFeed> {
     all.push(...batch);
   }
   const repos = [...new Map(all.map((repo) => [repo.id, repo])).values()];
+  const displayed = repos.sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   return {
     stats: {
       totalRepos: user.public_repos,
@@ -44,6 +46,6 @@ export async function getGitHubFeed(): Promise<GitHubFeed> {
       avatarUrl: user.avatar_url,
       profileUrl: user.html_url,
     },
-    repos: repos.sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 8),
+    repos: await Promise.all(displayed.map(withReadmeExcerpt)),
   };
 }
